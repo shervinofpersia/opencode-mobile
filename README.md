@@ -32,26 +32,26 @@ voice features working.
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/screenshots/this-phone-connected.jpg" width="360" alt="This phone (SHΞN) connected on loopback, OpenCode v2.7.0 diagnostics all green"><br>
-      <b>بی‌نیاز از Termux</b> — سرور لوکال روی خود گوشی، پینگ ۷ تا ۱۸ میلی‌ثانیه<br>
-      <sub>Embedded server connected · 127.0.0.1 loopback · OpenCode v2.7.0</sub>
+      <img src="docs/screenshots/settings-loopback.jpg" width="360" alt="Settings — This phone (SHΞN), 127.0.0.1 Loopback, 7 ms"><br>
+      <b>سرور لوکال، بی‌نیاز از Termux</b> — This phone (SHΞN) روی 127.0.0.1 با پینگ ۷ میلی‌ثانیه<br>
+      <sub>Settings · This phone (SHΞN) · Loopback · 7 ms</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/screenshots/settings-loopback.jpg" width="360" alt="Settings showing This phone (SHΞN) 127.0.0.1 Loopback at 7 ms"><br>
-      <b>هیبریدی دوال‌سرور</b> — لوکال یا سرور جدا/ترمینال، انتخاب با شما<br>
-      <sub>Switch between the on-phone server and your external servers</sub>
+      <img src="docs/screenshots/this-phone-connected.jpg" width="360" alt="This phone (SHΞN) Connected, connection diagnostics all green, OpenCode v2.7.0"><br>
+      <b>تشخیص اتصال، همه سبز</b> — Connected و سرور OpenCode v2.7.0 روی خود گوشی<br>
+      <sub>Connection diagnostics · OpenCode v2.7.0</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="docs/screenshots/models-local.jpg" width="360" alt="Model picker with free models on the local server"><br>
-      <b>فول‌فیچر و سالم</b> — مطابق آخرین نسخه، اندروید ۱۱ تا ۱۶، ویس فعال<br>
-      <sub>Model picker on the local server, free models included</sub>
+      <b>مدل‌ها روی سرور لوکال</b> — مدل‌های رایگان مستقیم از داخل اپ<br>
+      <sub>Model picker · free models on the local server</sub>
     </td>
     <td align="center" width="50%">
       <img src="docs/screenshots/language-persian.jpg" width="360" alt="Language settings with فارسی in Suggested"><br>
       <b>پشتیبانی فارسی</b> — فارسی در زبان‌های پیشنهادی<br>
-      <sub>Persian (فارسی) right in the suggested languages</sub>
+      <sub>Language · فارسی in Suggested</sub>
     </td>
   </tr>
 </table>

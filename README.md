@@ -20,6 +20,42 @@
 
 </div>
 
+## 📱 On a real phone — no Termux needed
+
+Real screenshots from the Full flavor running on-device: the OpenCode
+server lives **inside the app** and answers on loopback in single-digit
+milliseconds, while external servers (PC / Termux) stay one tap away —
+a hybrid dual-server setup. Full-featured, matching the latest upstream,
+on **Android 11 through 16**, with Persian (فارسی) language support and
+voice features working.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/this-phone-connected.jpg" width="360" alt="This phone (SHΞN) connected on loopback, OpenCode v2.7.0 diagnostics all green"><br>
+      <b>بی‌نیاز از Termux</b> — سرور لوکال روی خود گوشی، پینگ ۷ تا ۱۸ میلی‌ثانیه<br>
+      <sub>Embedded server connected · 127.0.0.1 loopback · OpenCode v2.7.0</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/settings-loopback.jpg" width="360" alt="Settings showing This phone (SHΞN) 127.0.0.1 Loopback at 7 ms"><br>
+      <b>هیبریدی دوال‌سرور</b> — لوکال یا سرور جدا/ترمینال، انتخاب با شما<br>
+      <sub>Switch between the on-phone server and your external servers</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/models-local.jpg" width="360" alt="Model picker with free models on the local server"><br>
+      <b>فول‌فیچر و سالم</b> — مطابق آخرین نسخه، اندروید ۱۱ تا ۱۶، ویس فعال<br>
+      <sub>Model picker on the local server, free models included</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/language-persian.jpg" width="360" alt="Language settings with فارسی in Suggested"><br>
+      <b>پشتیبانی فارسی</b> — فارسی در زبان‌های پیشنهادی<br>
+      <sub>Persian (فارسی) right in the suggested languages</sub>
+    </td>
+  </tr>
+</table>
+
 ---
 
 OpenCode SHΞN™ is a community fork of

@@ -10,7 +10,7 @@ flavors**, and the Full flavor runs the OpenCode server **on the phone**.
 |  | **Full** (embedded server) | **Universal** (client only) |
 | --- | --- | --- |
 | File | `OpenCode-SHEN-0.9.19-shen.1-full-arm64-v8a.apk` | `OpenCode-SHEN-0.9.19-shen.1-universal.apk` |
-| Size | ≈192 MB | ≈49 MB |
+| Size | 200,775,394 bytes (≈192 MiB) | 51,267,815 bytes (≈49 MiB) |
 | CPU | arm64-v8a only (64-bit ARM) | All ABIs, incl. armeabi-v7a and x86 / x86_64 |
 | Server | Built in — auto-connects locally on `127.0.0.1`, no Termux/PC needed | External server only (PC or Termux), as before |
 | External server | ✅ Still fully supported — switch local ⇄ external | ✅ Supported, as before |
@@ -30,6 +30,32 @@ Both flavors carry versionCode 91901, so switching flavor is never a downgrade.
 > to OpenCode on your computer or in Termux works exactly as it did before.
 > The embedded server in Full is an extra option: you choose whether a
 > session runs on the local server or on one of your saved external servers.
+
+
+## 📱 روی گوشی واقعی
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="https://raw.githubusercontent.com/shervinofpersia/opencode-mobile/shen/android11/docs/screenshots/settings-loopback.jpg" width="360" alt="Settings — This phone (SHΞN), 127.0.0.1 Loopback, 7 ms"><br>
+      <b>سرور لوکال، بی‌نیاز از Termux</b> — This phone (SHΞN) روی 127.0.0.1 با پینگ ۷ میلی‌ثانیه
+    </td>
+    <td align="center" width="50%">
+      <img src="https://raw.githubusercontent.com/shervinofpersia/opencode-mobile/shen/android11/docs/screenshots/this-phone-connected.jpg" width="360" alt="This phone (SHΞN) Connected, diagnostics all green, OpenCode v2.7.0"><br>
+      <b>تشخیص اتصال، همه سبز</b> — Connected و سرور OpenCode v2.7.0 روی خود گوشی
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="https://raw.githubusercontent.com/shervinofpersia/opencode-mobile/shen/android11/docs/screenshots/models-local.jpg" width="360" alt="Model picker with free models on the local server"><br>
+      <b>مدل‌ها روی سرور لوکال</b> — مدل‌های رایگان مستقیم از داخل اپ
+    </td>
+    <td align="center" width="50%">
+      <img src="https://raw.githubusercontent.com/shervinofpersia/opencode-mobile/shen/android11/docs/screenshots/language-persian.jpg" width="360" alt="Language settings with فارسی in Suggested"><br>
+      <b>پشتیبانی فارسی</b> — فارسی در زبان‌های پیشنهادی
+    </td>
+  </tr>
+</table>
 
 ## SHΞN changes in this release
 
@@ -106,7 +132,12 @@ requested at runtime only when used.
 
 Verify your download against `SHA256SUMS.txt` attached to this release.
 
-Exact SHA-256 values for both APKs are in the attached `SHA256SUMS.txt`.
+Exact SHA-256 values are also in the attached `SHA256SUMS.txt`:
+
+```
+52367c2491ef4af8d5fe0430a2d2b530d5c34f81779958fb9bbb905847da1654  OpenCode-SHEN-0.9.19-shen.1-full-arm64-v8a.apk
+cb987fbe7f615d9426753a945acaeb37ec82a68784198e8aa91c887c35e9ff55  OpenCode-SHEN-0.9.19-shen.1-universal.apk
+```
 
 Signing certificate SHA-256 fingerprint (same key as previous `shen-v*`
 releases):

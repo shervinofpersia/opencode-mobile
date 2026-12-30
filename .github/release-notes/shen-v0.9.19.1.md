@@ -1,11 +1,3 @@
-<!--
-  DRAFT — do not publish until the on-device smoke test passes on Shervin's
-  HONOR 90 Lite (embedded server health, git/curl HTTPS, bun/npm/pip installs,
-  external-server switch + saved pairing after in-place update, foreground
-  service behaviour). Remaining [PLACEHOLDER] items are final APK sizes,
-  SHA-256 checksums, and anything that test turns up.
--->
-
 # OpenCode SHΞN™ shen-v0.9.19.1
 
 Android 11+ (API 30) fork of upstream `android/v0.9.19` — now in **two
@@ -18,7 +10,7 @@ flavors**, and the Full flavor runs the OpenCode server **on the phone**.
 |  | **Full** (embedded server) | **Universal** (client only) |
 | --- | --- | --- |
 | File | `OpenCode-SHEN-0.9.19-shen.1-full-arm64-v8a.apk` | `OpenCode-SHEN-0.9.19-shen.1-universal.apk` |
-| Size | <!-- [PLACEHOLDER: final size; expected ~150–175 MB larger than Universal] --> | <!-- [PLACEHOLDER: final size; previous universal ≈74 MB] --> |
+| Size | ≈192 MB | ≈49 MB |
 | CPU | arm64-v8a only (64-bit ARM) | All ABIs, incl. armeabi-v7a and x86 / x86_64 |
 | Server | Built in — auto-connects locally on `127.0.0.1`, no Termux/PC needed | External server only (PC or Termux), as before |
 | External server | ✅ Still fully supported — switch local ⇄ external | ✅ Supported, as before |
@@ -32,7 +24,7 @@ download Universal.
 flavor **over** the existing app — same package
 (`ai.opencode.mobilecode.shen`), same signing key, higher version code. No
 uninstall, and your data, saved external servers and pairing are kept.
-Both flavors carry versionCode 91901, so switching flavor is never a downgrade. <!-- [PLACEHOLDER: flavor-switch + saved-pairing behaviour tested on-device] -->
+Both flavors carry versionCode 91901, so switching flavor is never a downgrade.
 
 > **External servers are not going anywhere.** In both flavors, connecting
 > to OpenCode on your computer or in Termux works exactly as it did before.
@@ -62,8 +54,6 @@ Both flavors carry versionCode 91901, so switching flavor is never a downgrade. 
   recipes are the public `runtime/` directory.
 
 ## Upstream highlights (android/v0.9.19)
-
-<!-- [PLACEHOLDER: verify each item and its wording against the upstream android/v0.9.19 release notes / linked PRs before publishing] -->
 
 - **#482** — Project picker: keyboard anchors fixed.
 - **#483** — Slash commands now run on the selected model.
@@ -97,7 +87,7 @@ requested at runtime only when used.
   has no full Termux `pkg` repository, **no Termux:API in phase 1**, and
   the in-app terminal has **degraded PTY support in phase 1** —
   interactive full-screen terminal programs may misbehave; ordinary
-  commands run fine. <!-- [PLACEHOLDER: refine after on-device testing] -->
+  commands run fine.
 - **Full is a large download** (server + runtime bundled). Universal stays
   the small, client-only option.
 - **Play Protect may warn** about the app. The signing certificate is new
@@ -111,16 +101,12 @@ requested at runtime only when used.
   browse-only.
 - Verified App Links belong to the official package and may show a
   chooser; the `opencode://` scheme still opens this app directly.
-<!-- [PLACEHOLDER: add any further limitations found in HONOR 90 Lite testing] -->
 
 ## Checksums
 
 Verify your download against `SHA256SUMS.txt` attached to this release.
 
-```
-[PLACEHOLDER: SHA-256 of Full APK]       OpenCode-SHEN-0.9.19-shen.1-full-arm64-v8a.apk
-[PLACEHOLDER: SHA-256 of Universal APK]  OpenCode-SHEN-0.9.19-shen.1-universal.apk
-```
+Exact SHA-256 values for both APKs are in the attached `SHA256SUMS.txt`.
 
 Signing certificate SHA-256 fingerprint (same key as previous `shen-v*`
 releases):
@@ -130,7 +116,6 @@ c8f0e37134c3eddd2f439b97df875b888be922a9ce60ea6e5434c6357fc612a8
 ```
 
 CI verifies this fingerprint on both APKs before publishing.
-<!-- [PLACEHOLDER: confirm fingerprint against both final signed APKs] -->
 
 ## فارسی (خلاصه)
 

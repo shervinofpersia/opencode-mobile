@@ -1,8 +1,9 @@
 <!--
-  DRAFT release notes for shen-v0.9.19.1 — coordinator integrates.
-  DO NOT PUBLISH until Shervin has tested on his HONOR 90 Lite.
-  Fill every [PLACEHOLDER: ...], verify upstream items against the upstream
-  android/v0.9.19 release notes, then remove this comment block.
+  DRAFT — do not publish until the on-device smoke test passes on Shervin's
+  HONOR 90 Lite (embedded server health, git/curl HTTPS, bun/npm/pip installs,
+  external-server switch + saved pairing after in-place update, foreground
+  service behaviour). Remaining [PLACEHOLDER] items are final APK sizes,
+  SHA-256 checksums, and anything that test turns up.
 -->
 
 # OpenCode SHΞN™ shen-v0.9.19.1
@@ -75,6 +76,17 @@ Both flavors carry versionCode 91901, so switching flavor is never a downgrade. 
 - Voice and pairing fixes.
 
 Full upstream details: https://github.com/anomalyco/opencode-mobile/releases/tag/android%2Fv0.9.19
+
+## Architecture and permissions
+
+Full requires **arm64-v8a**; Universal covers every ABI including 32-bit ARM
+and x86/x86_64. Both need **Android 11 (API 30)+** and install side-by-side
+with the official app. The embedded server binds loopback only
+(`127.0.0.1`, ephemeral port, random per-boot password) and runs under a
+foreground service with an ongoing notification and Stop action — that, plus
+a wake lock held only during an open session, is the only permission surface
+Full adds over upstream. Microphone/camera/location are upstream features,
+requested at runtime only when used.
 
 ## Known limitations
 

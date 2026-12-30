@@ -12,7 +12,9 @@
 
 [**⬇ Download the APK**](https://github.com/shervinofpersia/opencode-mobile/releases) ·
 [Install](#install) ·
+[Embedded server](#embedded-server-full-flavor--and-external-servers-still-work) ·
 [Compatibility](#compatibility) ·
+[Permissions](#permissions) ·
 [What's different](#whats-different-from-upstream) ·
 [Build notes](SHEN_BUILD.md)
 
@@ -180,6 +182,49 @@ root:
 | 13 and newer | 33+ | Full upstream behaviour, including AGSL shaders, predictive back and per-app language |
 | 12 / 12L | 31–32 | Dynamic Material You colours and newer platform features are guarded, with legacy equivalents where supported |
 | 11 | 30 | Canvas fallbacks instead of AGSL `RuntimeShader` effects, `OnBackPressedDispatcher` instead of `OnBackInvoked`, and no runtime notification permission (the system notification switch is still respected) |
+
+## Architecture support
+
+| Device CPU | Full | Universal |
+| --- | --- | --- |
+| arm64-v8a (64-bit ARM — most phones from recent years) | ✅ | ✅ |
+| armeabi-v7a (32-bit ARM) | ❌ will not install | ✅ (external server) |
+| x86 / x86_64 (emulators, some tablets/Chromebooks) | ❌ will not install | ✅ (external server) |
+
+Android version is the same for both: **Android 11 (API 30) or newer**.
+Full is arm64-only because the embedded server runs on Bun's Android build,
+which exists for aarch64/x86_64 only — there is no 32-bit build to ship.
+
+> **Testing status, honestly:** the Full flavor's embedded server and runtime
+> are built and verified in CI (signatures, ABIs, ELF checks), and the final
+> on-device smoke test on a real phone (server start, git/curl HTTPS,
+> bun/npm/pip installs, switching between "This phone" and an external
+> server) is the last gate before a public `shen-v*` release. Until that
+> passes, treat Full as a preview and keep Universal + your external server
+> as the known-good path — switching flavors in place is safe either way.
+
+## Permissions
+
+Nothing here is SHΞN-specific except the foreground service that keeps the
+embedded server alive; the rest is upstream OpenCode's own set. Sensitive
+permissions are requested at runtime, only when you use the feature:
+
+| Permission | Why |
+| --- | --- |
+| Internet, network state, local network | Talk to your OpenCode server — on this phone (`127.0.0.1`), in Termux, or on your computer — and to model providers through it |
+| Notifications | Session/agent notifications, and (Full) the ongoing "embedded server running" notification with its Stop action |
+| Foreground service (special use, Full only) | Keep the user-started embedded server running while you work; it stops from the notification or when you switch away |
+| Wake lock (Full only) | Held only while a session is open on the embedded server, so a run survives screen-off |
+| Microphone, audio settings | Voice input / share-sheet dictation (upstream feature) |
+| Camera | Scan pairing QR codes |
+| Location (coarse/fine) | Upstream feature that shares location with the agent when you ask it to |
+| Vibrate | Haptic feedback |
+
+The embedded server binds **loopback only** (`127.0.0.1`, ephemeral port,
+random per-boot password passed via the environment — never saved, never in
+the process list). It is not reachable from your Wi-Fi network. To reach a
+server from another device, use an external server and upstream pairing, as
+before.
 
 ## What's different from upstream
 

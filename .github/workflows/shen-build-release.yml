@@ -266,7 +266,7 @@ jobs:
           done
           # minSdk 30 (Android 11) on both flavors.
           for flavor in full universal; do
-            sdk="$("$BT/aapt2" dump badging "android/app/build/outputs/apk/${flavor}/release/app-${flavor}-release.apk" | awk -F"'" '/^sdkVersion:/{print $2}')"
+            sdk="$("$BT/aapt2" dump badging "android/app/build/outputs/apk/${flavor}/release/app-${flavor}-release.apk" | sed -n "s/.*[Ss]dkVersion:'\([0-9][0-9]*\)'.*/\1/p" | head -1)"
             echo "${flavor} sdkVersion=${sdk}"
             [ "$sdk" = "30" ] || { echo "Unexpected minSdk (${flavor}): ${sdk}"; exit 1; }
           done

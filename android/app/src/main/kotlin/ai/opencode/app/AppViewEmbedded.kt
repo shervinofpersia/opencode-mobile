@@ -22,6 +22,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -109,11 +111,11 @@ internal fun EmbeddedServerCard(store: StoreOf<AppFeature.State, AppFeature.Acti
 internal fun ShenKeyBankCard() {
     val availability = remember { embeddedAvailability() }
     val manifest = remember { ai.opencode.app.embedded.ShenTuning.manifest() }
-    var masked by androidx.compose.runtime.remember {
-        androidx.compose.runtime.mutableStateOf(ai.opencode.app.embedded.ShenKeyBank.maskedKeys())
+    var masked by remember {
+        mutableStateOf(ai.opencode.app.embedded.ShenKeyBank.maskedKeys())
     }
-    var draft by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("") }
-    var invalid by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    var draft by remember { mutableStateOf("") }
+    var invalid by remember { mutableStateOf(false) }
 
     Surface(
         shape = RoundedCornerShape(20.dp),

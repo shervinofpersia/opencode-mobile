@@ -353,6 +353,7 @@ private fun ConnectionView(store: StoreOf<AppFeature.State, AppFeature.Action>) 
                     ) {
                         intro()
                         EmbeddedServerCard(store)
+                        ShenKeyBankCard()
                         SavedServerList(store, savedServers)
                         if (accessibilitySize) PairingActionsButtons(store)
                     }

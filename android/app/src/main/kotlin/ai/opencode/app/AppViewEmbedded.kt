@@ -97,3 +97,103 @@ internal fun EmbeddedServerCard(store: StoreOf<AppFeature.State, AppFeature.Acti
         }
     }
 }
+
+/**
+ * SHΞN: key-bank + Tuning card on the Servers screen. Account keys are the
+ * user's own; the oc-keybank plugin in the embedded server rotates them
+ * seamlessly when credit runs out. On external servers the same plugin and
+ * skills are installed on that server once — this card explains that instead
+ * of pretending the client can rotate a remote server's keys.
+ */
+@Composable
+internal fun ShenKeyBankCard() {
+    val availability = remember { embeddedAvailability() }
+    val manifest = remember { ai.opencode.app.embedded.ShenTuning.manifest() }
+    var masked by androidx.compose.runtime.remember {
+        androidx.compose.runtime.mutableStateOf(ai.opencode.app.embedded.ShenKeyBank.maskedKeys())
+    }
+    var draft by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("") }
+    var invalid by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = OpenCodeTheme.colors.text,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.app_shen_keybank_title), style = OpenCodeTextStyles.headline)
+            Text(
+                stringResource(R.string.app_shen_keybank_detail),
+                style = OpenCodeTextStyles.body,
+                color = OpenCodeTheme.colors.secondaryText,
+            )
+            manifest?.let {
+                Text(
+                    stringResource(R.string.app_shen_tuning_detail, it.skills.size, it.setups.size),
+                    style = OpenCodeTextStyles.body,
+                    color = OpenCodeTheme.colors.secondaryText,
+                )
+            }
+            if (availability != EmbeddedAvailability.Available) {
+                Text(
+                    stringResource(R.string.app_shen_keybank_external_detail),
+                    style = OpenCodeTextStyles.body,
+                    color = OpenCodeTheme.colors.secondaryText,
+                )
+            }
+            if (masked.isEmpty()) {
+                Text(
+                    stringResource(R.string.app_shen_keybank_empty),
+                    style = OpenCodeTextStyles.body,
+                    color = OpenCodeTheme.colors.secondaryText,
+                )
+            } else {
+                Text(
+                    stringResource(R.string.app_shen_keybank_count, masked.size),
+                    style = OpenCodeTextStyles.body,
+                    color = OpenCodeTheme.colors.secondaryText,
+                )
+                masked.forEachIndexed { index, key ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(key, style = OpenCodeTextStyles.body, modifier = Modifier.weight(1f))
+                        ai.opencode.core.ui.OpenCodeSecondaryButton(onClick = {
+                            ai.opencode.app.embedded.ShenKeyBank.removeAt(index)
+                            masked = ai.opencode.app.embedded.ShenKeyBank.maskedKeys()
+                        }) {
+                            Text(stringResource(R.string.app_shen_keybank_remove))
+                        }
+                    }
+                }
+            }
+            androidx.compose.material3.OutlinedTextField(
+                value = draft,
+                onValueChange = { draft = it; invalid = false },
+                label = { Text(stringResource(R.string.app_shen_keybank_hint)) },
+                singleLine = true,
+                visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            if (invalid) {
+                Text(
+                    stringResource(R.string.app_shen_keybank_invalid),
+                    style = OpenCodeTextStyles.body,
+                    color = OpenCodeTheme.colors.warning,
+                )
+            }
+            OpenCodePrimaryButton(
+                onClick = {
+                    if (ai.opencode.app.embedded.ShenKeyBank.addKey(draft)) {
+                        draft = ""
+                        masked = ai.opencode.app.embedded.ShenKeyBank.maskedKeys()
+                    } else {
+                        invalid = true
+                    }
+                },
+                enabled = draft.isNotBlank(),
+            ) {
+                Text(stringResource(R.string.app_shen_keybank_add))
+            }
+        }
+    }
+}

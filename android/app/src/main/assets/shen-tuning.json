@@ -1,0 +1,35 @@
+{
+  "sourceRepo": "github.com/shervinofpersia/Android_Opencode_Tuning",
+  "sourceCommit": "0c2377fbd83643a2836ab3519b2e55c2df43fc7e",
+  "fileCount": 91,
+  "uncompressedSize": 653526,
+  "skills": [
+    "agent-harness-construction",
+    "android-clean-architecture",
+    "beatapi",
+    "belendershen",
+    "coding-standards",
+    "iterative-retrieval",
+    "keybank",
+    "kotlin-patterns",
+    "muse-link",
+    "oh-my-access",
+    "portable-android-build",
+    "shen-autoconfig",
+    "shen-vless",
+    "shen-voice-line-bypass",
+    "skill-scout",
+    "team-work",
+    "termufix-operator"
+  ],
+  "setups": [
+    "belendershen",
+    "keybank",
+    "opencode-watchdog",
+    "rtl-chat",
+    "shen-vless",
+    "terminux-charcoal-theme",
+    "termunix-skin"
+  ],
+  "zipSha256": "3b8354c78a39b946643a81e2ef783aa6d391dba3d1931f0e9348d147223fca6d"
+}

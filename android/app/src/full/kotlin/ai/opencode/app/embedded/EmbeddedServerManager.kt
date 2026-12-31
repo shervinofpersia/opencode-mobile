@@ -124,6 +124,7 @@ object EmbeddedServerManager : EmbeddedServerClient {
         buildSymlinkFarm()
         homeDir.mkdirs()
         workspaceDir.mkdirs()
+        installShenPack(runtimeDir)
         File(baseDir, "tmp").mkdirs()
         logFile.parentFile?.mkdirs()
         if (logFile.exists() && logFile.length() > 2_000_000) logFile.writeText("")
@@ -223,6 +224,31 @@ object EmbeddedServerManager : EmbeddedServerClient {
         }.apply { isDaemon = true; name = "shen-embedded-watch" }.start()
     }
 
+    /**
+     * SHΞN pack: Tuning skills/setups into the embedded config (user edits win)
+     * and the oc-keybank rotation plugin into `plugins/` (auto-discovered by
+     * OpenCode 2.7, no config entry needed; ours, so always refreshed).
+     * The keys file itself is owned by ShenKeyBank and never touched here.
+     */
+    private fun installShenPack(runtimeDir: File?) {
+        runCatching {
+            val skills = ShenTuning.installIntoEmbeddedHome(homeDir)
+            AppLog.app.notice { "SHΞN tuning skills present: $skills" }
+        }.onFailure { AppLog.app.error { "Tuning install failed: ${it.message}" } }
+        runCatching {
+            val src = runtimeDir?.let { File(it, "shen/plugins/oc-keybank") }
+            if (src != null && src.isDirectory) {
+                val dest = File(homeDir, ".config/opencode/plugins/oc-keybank")
+                dest.deleteRecursively()
+                dest.mkdirs()
+                src.listFiles()?.forEach { file ->
+                    if (file.isFile) file.copyTo(File(dest, file.name), overwrite = true)
+                }
+                AppLog.app.notice { "oc-keybank plugin installed" }
+            }
+        }.onFailure { AppLog.app.error { "oc-keybank install failed: ${it.message}" } }
+    }
+
     private fun runtimeEnvironment(runtimeDir: File?, password: String): Map<String, String> {
         val sitePackages = File(homeDir, ".local/lib/python3.14/site-packages")
         val env = mutableMapOf(
@@ -247,6 +273,8 @@ object EmbeddedServerManager : EmbeddedServerClient {
             // No self-update inside the APK (verified env name in 2.7.0
             // packages/cli/src/services/updater.ts).
             "OPENCODE_DISABLE_AUTOUPDATE" to "1",
+            // oc-keybank plugin writes masked rotation status here for the UI.
+            "OC_KEYBANK_STATE" to File(homeDir, ".local/share/opencode/oc-keybank-state.json").absolutePath,
             "SHEN_NATIVE_DIR" to nativeDir.absolutePath,
             "SHEN_HOME" to homeDir.absolutePath,
             "SHEN_BIN_DIR" to binDir.absolutePath,

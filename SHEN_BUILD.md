@@ -79,6 +79,13 @@ A manual full-lint gate is available as the **SHEN Android lint** workflow
 runs daily, compares the latest upstream `android/v*` release against
 `.github/upstream-release.txt`, and opens an issue when upstream is newer.
 
+Standing SHΞN patch rule (Shervin, 2027-01-01): upstream #503 removes the
+merged multi-server session list / "Show Sessions From" so only the current
+server's sessions show. SHΞN keeps the hybrid list — sessions from both the
+embedded and external servers stay visible. When syncing upstream dev, replay
+the multi-server session list as a SHΞN patch; do not accept the
+single-server behaviour.
+
 To upgrade:
 
 1. Rebase or merge `shen/android11` onto the new upstream tag.

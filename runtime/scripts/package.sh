@@ -19,12 +19,18 @@ EOF
 if [ -d "$ROOT/downloads/npm" ]; then
   rm -rf "$STAGE/npm"; cp -r "$ROOT/downloads/npm" "$STAGE/npm"
 fi
+# SHΞN server plugins (oc-keybank rotation) ride in the runtime data zip;
+# the client copies them into the embedded HOME config before launch.
+if [ -d "$ROOT/shen-plugins" ]; then
+  rm -rf "$STAGE/shen/plugins"; mkdir -p "$STAGE/shen"
+  cp -r "$ROOT/shen-plugins" "$STAGE/shen/plugins"
+fi
 rm -f "$ASSETS/shen-runtime.zip"
 find "$STAGE" -exec touch -h -t 202601010000 {} + 2>/dev/null || true
 (cd "$STAGE" && zip -qr -9 -X "$ASSETS/shen-runtime.zip" . -x 'git-root/*')
 SHA="$(sha256sum "$ASSETS/shen-runtime.zip" | awk '{print $1}')"
 cat > "$ASSETS/shen-runtime.json" <<EOF
-{"version":"$OPENCODE_VERSION+$BUN_VERSION","sha256":"$SHA",
+{"version":"$OPENCODE_VERSION+$BUN_VERSION+shen2","sha256":"$SHA",
  "opencode":"$OPENCODE_VERSION","bun":"$BUN_VERSION","python":"$PYTHON_VERSION",
  "git":"$GIT_VERSION","bash":"$BASH_VERSION","toybox":"$TOYBOX_VERSION"}
 EOF

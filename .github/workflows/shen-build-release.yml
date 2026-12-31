@@ -8,7 +8,7 @@ name: SHEN Android build & release
 
 on:
   push:
-    branches: [shen/android11, 'shen/0.9.19-embedded']
+    branches: [shen/android11, 'shen/0.9.19-embedded', 'shen/0.9.19.2-tuning-keybank']
     tags: ['shen-v*']
     # Documentation/presentation changes must not trigger a build.
     paths-ignore:
@@ -39,31 +39,30 @@ jobs:
         run: |
           # Version scheme (same versionCode for both flavors, so switching flavor is
           # never a downgrade):
-          #   tag shen-v0.9.19.1 -> name 0.9.19-shen.1, code 91901
-          #     (major*1000000 + minor*10000 + patch*100 + rev)
-          #   branch/artifact builds -> name 0.9.19-shen.ci.<run>, code in (91801, 91901)
-          #     91801 is the previous release (shen-v0.9.18.1) and 91901 the next tag
-          #     release, so a CI build installs over the last release and the release
-          #     installs over any CI build. The old 900000000+run_number codes made the
-          #     release a downgrade for anyone who had installed a CI build.
-          #     The window holds 99 codes (91802..91900), so run_number wraps modulo 99:
-          #     after 99 CI builds a newer artifact may need `adb install -d` over an
-          #     older CI build. Releases are never affected.
+          #   tag shen-v0.9.19.1 -> name 0.9.19-shen.1, code 91901 (shipped)
+          #   tag shen-v0.9.19.2 -> name 0.9.19-shen.2, code 91920
+          #     From rev 2 the code is major*1000000 + minor*10000 + patch*100 + rev*10,
+          #     reserving the codes between releases for CI test builds (there is no
+          #     integer between 91901 and a hypothetical 91902 for a test build that
+          #     must install over 0.9.19.1 and under the next release).
+          #   branch/artifact builds -> name 0.9.19-shen.ci.<run>, code in (91901, 91920):
+          #     91902 + run_number % 18, so a CI build installs over shen-v0.9.19.1 and
+          #     shen-v0.9.19.2 installs over any CI build.
           BASE="0.9.19"
           IFS=. read -r MA MI PA <<< "$BASE"
-          RELEASE_CODE=$((MA * 1000000 + MI * 10000 + PA * 100 + 1))
+          RELEASE_CODE=$((MA * 1000000 + MI * 10000 + PA * 100 + 20))
           if [[ "${GITHUB_REF}" == refs/tags/shen-v* ]]; then
             TAG="${GITHUB_REF_NAME#shen-v}"
             TAG_BASE="${TAG%.*}"
             REV="${TAG##*.}"
             IFS=. read -r MA MI PA <<< "$TAG_BASE"
             NAME="${TAG_BASE}-shen.${REV}"
-            CODE=$((MA * 1000000 + MI * 10000 + PA * 100 + REV))
+            if [ "$REV" -le 1 ]; then CODE=$((MA * 1000000 + MI * 10000 + PA * 100 + REV)); else CODE=$((MA * 1000000 + MI * 10000 + PA * 100 + REV * 10)); fi
             echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
             echo "is_tag=true" >> "$GITHUB_OUTPUT"
           else
             NAME="${BASE}-shen.ci.${GITHUB_RUN_NUMBER}"
-            CODE=$((RELEASE_CODE - 100 + 1 + (GITHUB_RUN_NUMBER % 99)))
+            CODE=$((91902 + (GITHUB_RUN_NUMBER % 18)))
             echo "tag=" >> "$GITHUB_OUTPUT"
             echo "is_tag=false" >> "$GITHUB_OUTPUT"
           fi
@@ -263,6 +262,13 @@ jobs:
           unzip -l "android/app/build/outputs/apk/full/release/app-full-release.apk" > "$RUNNER_TEMP/full-contents.txt"
           for asset in assets/shen-runtime.zip assets/shen-runtime.json assets/THIRD_PARTY_NOTICES.md; do
             grep -q " ${asset}$" "$RUNNER_TEMP/full-contents.txt" || { echo "Full APK is missing ${asset}"; exit 1; }
+          done
+          # Tuning skills/setups ship in BOTH flavors (main assets).
+          unzip -l "android/app/build/outputs/apk/universal/release/app-universal-release.apk" > "$RUNNER_TEMP/universal-contents.txt"
+          for contents in full universal; do
+            for asset in assets/shen-tuning.zip assets/shen-tuning.json; do
+              grep -q " ${asset}$" "$RUNNER_TEMP/${contents}-contents.txt" || { echo "${contents} APK is missing ${asset}"; exit 1; }
+            done
           done
           # minSdk 30 (Android 11) on both flavors.
           for flavor in full universal; do
